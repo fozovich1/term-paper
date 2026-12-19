@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Інтерактивна сторінка — CSS & JS анімації</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Хедер ===== -->
+  <header class="header">
+    <div class="logo">Web<span>Anim</span></div>
+    <nav class="nav">
+      <a href="#cards" class="nav__link">Картки</a>
+      <a href="#carousel" class="nav__link">Карусель</a>
+      <a href="#stats" class="nav__link">Статистика</a>
+      <a href="#accordion" class="nav__link">Акордеон</a>
+      <a href="#modal-demo" class="nav__link">Модалка</a>
+    </nav>
+    <div class="cart">
+      <span class="cart__icon">🛒</span>
+      <span class="cart__label">Обрано:</span>
+      <b class="cart__count" id="cartCount">0</b>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <h1 class="hero__title">Анімації та інтерактивні компоненти</h1>
+    <p class="hero__subtitle">CSS Transitions · Keyframes · Scroll-Driven · JavaScript</p>
+    <button class="btn btn--primary" id="scrollBtn">Прокрутити до карток</button>
+  </section>
+
+  <!-- ===== Картки + фільтр ===== -->
+  <section class="section" id="cards">
+    <h2 class="section__title">Інтерактивні картки</h2>
+
+    <div class="filters">
+      <button class="filter is-active" data-filter="all">Усі</button>
+      <button class="filter" data-filter="css">CSS</button>
+      <button class="filter" data-filter="js">JavaScript</button>
+      <button class="filter" data-filter="scroll">Scroll</button>
+    </div>
+
+    <div class="cards" id="cardsGrid">
+      <article class="card" data-card data-category="css" data-id="card-1">
+        <span class="card__badge">Обрано</span>
+        <div class="card__image card__image--1"></div>
+        <h3 class="card__title">CSS Transitions</h3>
+        <p class="card__text">Плавні переходи між станами.</p>
+        <div class="card__meta">
+          <span class="card__counter">Кліків: <b data-count>0</b></span>
+        </div>
+        <button class="card__button" data-toggle>Детальніше</button>
+        <div class="card__details" data-details>
+          <p>Переходи спрацьовують при зміні стану: :hover, :focus або зміні класу через JS.</p>
+        </div>
+      </article>
+
+      <article class="card" data-card data-category="css" data-id="card-2">
+        <span class="card__badge">Обрано</span>
+        <div class="card__image card__image--2"></div>
+        <h3 class="card__title">@keyframes</h3>
+        <p class="card__text">Багатоетапні анімації.</p>
+        <div class="card__meta">
+          <span class="card__counter">Кліків: <b data-count>0</b></span>
+        </div>
+        <button class="card__button" data-toggle>Детальніше</button>
+        <div class="card__details" data-details>
+          <p>Ключові кадри дозволяють задати проміжні точки анімації та запускати її автоматично.</p>
+        </div>
+      </article>
+
+      <article class="card" data-card data-category="js" data-id="card-3">
+        <span class="card__badge">Обрано</span>
+        <div class="card__image card__image--3"></div>
+        <h3 class="card__title">Web Animations API</h3>
+        <p class="card__text">Програмний контроль анімацій.</p>
+        <div class="card__meta">
+          <span class="card__counter">Кліків: <b data-count>0</b></span>
+        </div>
+        <button class="card__button" data-toggle>Детальніше</button>
+        <div class="card__details" data-details>
+          <p>WAAPI дає змогу керувати часом, паузами та синхронізацією анімацій із JavaScript.</p>
+        </div>
+      </article>
+
+      <article class="card" data-card data-category="scroll" data-id="card-4">
+        <span class="card__badge">Обрано</span>
+        <div class="card__image card__image--4"></div>
+        <h3 class="card__title">Scroll-Driven</h3>
+        <p class="card__text">Анімація прив'язана до прокрутки.</p>
+        <div class="card__meta">
+          <span class="card__counter">Кліків: <b data-count>0</b></span>
+        </div>
+        <button class="card__button" data-toggle>Детальніше</button>
+        <div class="card__details" data-details>
+          <p>animation-timeline: view() прив'язує прогрес анімації до позиції елемента у вьюпорті.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Карусель ===== -->
+  <section class="section" id="carousel">
+    <h2 class="section__title">Карусель</h2>
+    <div class="carousel" data-carousel>
+      <button class="carousel__btn carousel__btn--prev" data-prev>←</button>
+      <div class="carousel__viewport">
+        <div class="carousel__track" data-track>
+          <div class="carousel__slide carousel__slide--1">Слайд 1</div>
+          <div class="carousel__slide carousel__slide--2">Слайд 2</div>
+          <div class="carousel__slide carousel__slide--3">Слайд 3</div>
+          <div class="carousel__slide carousel__slide--4">Слайд 4</div>
+        </div>
+      </div>
+      <button class="carousel__btn carousel__btn--next" data-next>→</button>
+      <div class="carousel__dots" data-dots></div>
+    </div>
+  </section>
+
+  <!-- ===== Статистика ===== -->
+  <section class="section" id="stats">
+    <h2 class="section__title">Статистика</h2>
+    <div class="stats">
+      <div class="stat">
+        <b class="stat__number" data-target="120">0</b>
+        <span class="stat__label">Проєктів</span>
+      </div>
+      <div class="stat">
+        <b class="stat__number" data-target="50000">0</b>
+        <span class="stat__label">Користувачів</span>
+      </div>
+      <div class="stat">
+        <b class="stat__number" data-target="98">0</b>
+        <span class="stat__label">% Задоволених</span>
+      </div>
+      <div class="stat">
+        <b class="stat__number" data-target="15">0</b>
+        <span class="stat__label">Років досвіду</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Акордеон ===== -->
+  <section class="section" id="accordion">
+    <h2 class="section__title">Акордеон</h2>
+    <div class="accordion" data-accordion>
+      <div class="accordion__item">
+        <button class="accordion__header">Що таке CSS-перехід?<span class="accordion__icon">+</span></button>
+        <div class="accordion__content"><p>Перехід — це плавна зміна значення властивості між двома станами протягом заданого часу.</p></div>
+      </div>
+      <div class="accordion__item">
+        <button class="accordion__header">Навіщо Web Animations API?<span class="accordion__icon">+</span></button>
+        <div class="accordion__content"><p>WAAPI дає програмний контроль над анімацією: пауза, скасування, синхронізація.</p></div>
+      </div>
+      <div class="accordion__item">
+        <button class="accordion__header">Що таке scroll-driven animations?<span class="accordion__icon">+</span></button>
+        <div class="accordion__content"><p>Це анімації, прогрес яких залежить від позиції прокрутки, а не від часу.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Модалка ===== -->
+  <section class="section" id="modal-demo">
+    <h2 class="section__title">Модальне вікно</h2>
+    <button class="btn btn--primary" id="openModal">Відкрити модалку</button>
+  </section>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__window" role="dialog" aria-modal="true">
+      <button class="modal__close" data-close>&times;</button>
+      <h3>Модальне вікно</h3>
+      <p>Відкривається з анімацією scale + fade. Закривається по кліку на оверлей або Escape.</p>
+    </div>
+  </div>
+
+  <!-- ===== Футер ===== -->
+  <footer class="footer">
+    <p>Курсова робота · CSS & JavaScript анімації</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
